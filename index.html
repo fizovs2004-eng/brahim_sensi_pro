@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110d">
+<title>BRAHIM SENSI PRO</title>
+<style>
+:root{--bg:#07110d;--panel:#101d17;--panel2:#14251c;--green:#8cff43;--muted:#9bb1a2;--line:#284332}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#193b25 0,transparent 35%),var(--bg);color:#f2fff5;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:780px;margin:auto;padding:18px 14px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#b4ff72,#36a91e);display:grid;place-items:center;color:#07110d;font-size:25px;font-weight:1000;box-shadow:0 0 25px #8cff4340}
+h1{font-size:19px;margin:0;letter-spacing:.5px}.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.pill{border:1px solid #4a753d;color:var(--green);border-radius:30px;padding:6px 10px;font-size:11px}
+.hero{margin:20px 0;padding:20px;border:1px solid #33543a;border-radius:22px;background:linear-gradient(120deg,#142b1b,#0d1912);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #8cff4330;border-radius:50%;left:-40px;top:-60px;box-shadow:0 0 0 22px #8cff4308,0 0 0 45px #8cff4306}
+.kicker{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}.hero h2{font-size:24px;margin:7px 0}.hero p{color:#b6cbbb;font-size:13px;margin:0;max-width:480px;line-height:1.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}.stat{background:#09140eaa;border:1px solid #294331;border-radius:13px;padding:10px}.stat b{display:block;color:var(--green);font-size:15px}.stat span{font-size:10px;color:var(--muted)}
+.section{margin-top:20px}.head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.head h3{font-size:15px;margin:0}.hint{font-size:11px;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px}
+label{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:9px}.num{color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--green);height:5px}
+select{background:#0b1710;color:#effff1;border:1px solid var(--line);border-radius:11px;padding:11px;width:100%;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.search{width:100%;background:#0b1710;color:#effff1;border:1px solid var(--line);border-radius:11px;padding:11px;font:inherit;margin:0 0 9px}.grid label{font-size:11px;color:var(--muted);margin:0 0 6px}.device-note{font-size:11px;line-height:1.7;color:var(--muted);margin:9px 0 0}
+button{border:0;border-radius:12px;padding:12px 15px;font:700 13px system-ui;cursor:pointer}
+.primary{background:var(--green);color:#07110d;flex:1}.secondary{background:#1b3022;color:#dffff0;border:1px solid #34543d;flex:1}
+.note{font-size:11px;line-height:1.7;color:var(--muted);background:#0b1710;border:1px dashed #34543d;border-radius:13px;padding:12px}
+.footer{text-align:center;color:#718b78;font-size:10px;margin-top:24px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#c6ff9b;color:#07110d;padding:10px 16px;border-radius:30px;font-size:12px;font-weight:800;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:430px){.hero h2{font-size:21px}.stats{gap:6px}.stat{padding:8px}.grid{grid-template-columns:1fr}}
+
+.intro-screen{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:radial-gradient(circle at 50% 35%,#174a25 0,#07110d 58%,#030805 100%);text-align:center}
+.intro-box{width:100%;max-width:520px;border:1px solid #4b813b;border-radius:26px;padding:30px 22px;background:linear-gradient(145deg,#142b1b,#08120c);box-shadow:0 0 45px #8cff4320}
+.intro-logo{width:82px;height:82px;margin:0 auto 18px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#b4ff72,#36a91e);color:#07110d;font-size:42px;font-weight:1000;box-shadow:0 0 32px #8cff4350}
+.intro-box h1{font-size:29px;letter-spacing:1px;margin:0 0 10px}
+.intro-box p{color:#b6cbbb;line-height:1.8;font-size:14px;margin:0 0 24px}
+.enter-btn{width:100%;background:var(--green);color:#07110d;padding:16px;font-size:17px;border-radius:15px;font-weight:900;box-shadow:0 8px 25px #8cff4330}
+.intro-small{color:#8fa894;font-size:11px;margin-top:15px}
+#appContent{display:none}
+
+</style>
+</head>
+<body>
+
+<div class="intro-screen" id="introScreen">
+  <div class="intro-box">
+    <div class="intro-logo">B</div>
+    <div class="kicker">AIM • CONTROL • CUSTOMIZE</div>
+    <h1>BRAHIM SENSI PRO</h1>
+    <p>مرحبا بك فالتطبيق ديالك<br>ضبط حساسية Free Fire حسب نوع هاتفك وإعدادات اللعب ديالك.</p>
+    <button class="enter-btn" id="enterApp">ENTER / دخول</button>
+    <div class="intro-small">نسخة تجريبية • مساعد إعدادات غير رسمي</div>
+  </div>
+</div>
+<div id="appContent">
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">B</div><div><h1>BRAHIM SENSI PRO</h1><div class="sub">مساعد إعدادات Free Fire</div></div></div>
+    <span class="pill">PRO • BETA</span>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">AIM • CONTROL • CUSTOMIZE</div>
+    <h2>ضبط الحساسية ديالك بذكاء</h2>
+    <p>اختار نوع الإيم ديالك، عدّل القيم، ونسخ الإعدادات باش تجربها داخل التدريب.</p>
+    <div class="stats">
+      <div class="stat"><b id="deviceStat">اكتب جهازك</b><span>نوع الجهاز</span></div>
+      <div class="stat"><b id="ramStat">غير محدد</b><span>RAM</span></div>
+      <div class="stat"><b id="refreshStat">غير محدد</b><span>معدل الشاشة</span></div>
+    </div>
+  </section>
+
+
+  <section class="section" id="deviceSection">
+    <div class="head"><h3>📱 معلومات الهاتف ديالك</h3><span class="hint">باش نقترح الحساسية</span></div>
+    <div class="card">
+      <label for="deviceSearch">نوع الجهاز والموديل</label>
+      <input class="search" id="deviceSearch" type="text" placeholder="مثال: Redmi 12C أو Samsung A15">
+      <label for="device">اختار موديل من اللائحة (اختياري)</label>
+      <select id="device" aria-label="اختيار موديل الهاتف"></select>
+      <div class="grid" style="margin-top:10px">
+        <div>
+          <label for="ramChoice">RAM</label>
+          <select id="ramChoice">
+            <option value="">اختار RAM</option>
+            <option value="2 GB">2 GB</option><option value="3 GB">3 GB</option>
+            <option value="4 GB">4 GB</option><option value="6 GB">6 GB</option>
+            <option value="8 GB">8 GB</option><option value="12 GB">12 GB</option>
+            <option value="16 GB">16 GB</option><option value="24 GB">24 GB</option>
+          </select>
+        </div>
+        <div>
+          <label for="refreshChoice">معدل الشاشة</label>
+          <select id="refreshChoice">
+            <option value="">اختار Hz</option>
+            <option value="60">60 Hz</option><option value="90">90 Hz</option>
+            <option value="120">120 Hz</option><option value="144">144 Hz</option>
+            <option value="165">165 Hz</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label for="fingerChoice">عدد الأصابع اللي كتلعّب بهم</label>
+        <select id="fingerChoice">
+          <option value="2">2 أصابع</option><option value="3">3 أصابع</option>
+          <option value="4">4 أصابع</option><option value="5">5 أصابع</option>
+          <option value="6">6 أصابع</option>
+        </select>
+      </div>
+      <div class="btnrow"><button class="primary" id="recommendDevice">عطيني الحساسية المناسبة</button></div>
+      <p class="device-note">كتب اسم هاتفك واختار RAM وHz. إلا كان الموديل موجود فاللائحة غادي نحمّلو الإعدادات التقريبية ديالو؛ إلا ما كانش، غادي نستعمل إعداداً عاماً قابلاً للتعديل.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h3>① اختار نوع الإيم</h3><span class="hint">إعداد مبدئي</span></div>
+    <div class="card">
+      <select id="style" aria-label="نوع الإيم">
+        <option value="over">الإيم كيطلع فوق الراس</option>
+        <option value="balanced" selected>بغيت توازن بين الراس والصدر</option>
+        <option value="chest">الإيم كيبقى فالصدر</option>
+      </select>
+      <div class="btnrow"><button class="primary" id="apply">طبّق الإعداد المقترح</button></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h3>② الحساسية</h3><span class="hint">من 0 حتى 200</span></div>
+    <div id="sliders"></div>
+    <div class="btnrow">
+      <button class="primary" id="copy">نسخ جميع الإعدادات</button>
+      <button class="secondary" id="reset">إرجاع الافتراضي</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h3>③ إعدادات التحكم</h3><span class="hint">قابلة للتعديل داخل اللعبة</span></div>
+    <div class="card">
+      <label for="fire">حجم زر الطلق <b class="num" id="fireVal">48%</b></label>
+      <input id="fire" type="range" min="20" max="100" value="48">
+      <p class="hint">خلي الزر فالمكان اللي مرتاح فيه؛ هاد القيمة غير نقطة بداية.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="head"><h3>معلومات مهمة</h3></div>
+    <div class="note">هاد التطبيق مساعد غير رسمي. الإعدادات المقترحة ما كتضمنش الهيدشوت؛ جرّبها فالتدريب وعدّل كل مرة بشوية. التطبيق ما كيبدلش ملفات اللعبة وما كيستعملش الغش. ما كايناش إعلانات مفعّلة فهاد النسخة التجريبية.</div>
+  </section>
+  <div class="footer">BRAHIM SENSI PRO • نسخة تجريبية محلية</div>
+</div>
+</div>
+<div class="toast" id="toast">تم النسخ</div>
+<script>
+document.getElementById('enterApp').addEventListener('click',()=>{
+  document.getElementById('introScreen').style.display='none';
+  document.getElementById('appContent').style.display='block';
+  window.scrollTo(0,0);
+});
+const labels=["عام (General)","النقطة الحمراء (Red Dot)","منظار 2x","منظار 4x","منظار القناصة","النظرة الحرة"];
+const presets={over:[132,124,116,96,48,82],balanced:[145,136,122,102,52,88],chest:[154,146,132,108,56,92]};
+
+// قيم بداية تقريبية قابلة للتعديل، وليست قياسات رسمية أو ضماناً للهيدشوت.
+const devices = [
+  ["Xiaomi / Redmi","Redmi 12C",[145,136,122,102,52,88]],
+  ["Xiaomi / Redmi","Redmi 13C",[148,138,124,104,54,90]],
+  ["Xiaomi / Redmi","Redmi Note 12",[142,134,120,100,50,86]],
+  ["Xiaomi / Redmi","Redmi Note 13",[144,136,122,102,52,88]],
+  ["Xiaomi / Redmi","Redmi Note 13 Pro",[140,132,118,98,50,84]],
+  ["Xiaomi / Redmi","Poco X5",[142,134,120,100,50,86]],
+  ["Xiaomi / Redmi","Poco X6 Pro",[138,130,116,96,48,82]],
+  ["Samsung","Galaxy A04",[150,140,126,106,54,90]],
+  ["Samsung","Galaxy A05",[148,138,124,104,54,90]],
+  ["Samsung","Galaxy A14",[146,136,122,102,52,88]],
+  ["Samsung","Galaxy A15",[144,134,120,100,50,86]],
+  ["Samsung","Galaxy A24",[142,134,120,100,50,86]],
+  ["Samsung","Galaxy A34",[140,132,118,98,50,84]],
+  ["Samsung","Galaxy A54",[138,130,116,96,48,82]],
+  ["Apple iPhone","iPhone 11",[140,132,118,98,50,84]],
+  ["Apple iPhone","iPhone 12",[138,130,116,96,48,82]],
+  ["Apple iPhone","iPhone 13",[136,128,114,94,48,80]],
+  ["Apple iPhone","iPhone 14",[136,128,114,94,48,80]],
+  ["Apple iPhone","iPhone 15",[134,126,112,92,46,78]],
+  ["OPPO","A17",[150,140,126,106,54,90]],
+  ["OPPO","A38",[148,138,124,104,54,90]],
+  ["OPPO","A58",[144,136,122,102,52,88]],
+  ["OPPO","Reno 8",[140,132,118,98,50,84]],
+  ["realme","C33",[150,140,126,106,54,90]],
+  ["realme","C55",[146,136,122,102,52,88]],
+  ["realme","11 Pro",[140,132,118,98,50,84]],
+  ["Infinix","Smart 7",[152,142,128,108,56,92]],
+  ["Infinix","Hot 30",[148,138,124,104,54,90]],
+  ["Infinix","Hot 40",[146,136,122,102,52,88]],
+  ["Infinix","Note 30",[142,134,120,100,50,86]],
+  ["TECNO","Spark 10",[150,140,126,106,54,90]],
+  ["TECNO","Spark 20",[146,136,122,102,52,88]],
+  ["TECNO","Pova 5",[142,134,120,100,50,86]],
+  ["TECNO","Camon 20",[142,134,120,100,50,86]],
+  ["vivo","Y17s",[150,140,126,106,54,90]],
+  ["vivo","Y27",[146,136,122,102,52,88]],
+  ["vivo","Y36",[142,134,120,100,50,86]],
+  ["Huawei","Y9 Prime",[148,138,124,104,54,90]],
+  ["Huawei","Nova 9",[140,132,118,98,50,84]]
+];
+const deviceSelect=document.getElementById('device');
+const deviceSearch=document.getElementById('deviceSearch');
+const refreshChoice=document.getElementById('refreshChoice');
+const ramChoice=document.getElementById('ramChoice');
+const fingerChoice=document.getElementById('fingerChoice');
+let selectedDevice=0;
+function updateDeviceLabel(){
+  document.getElementById('deviceStat').textContent=deviceSearch.value.trim() || devices[selectedDevice][1];
+}
+function updateRefreshLabel(){
+  document.getElementById('refreshStat').textContent=refreshChoice.value ? refreshChoice.value+" Hz" : "غير محدد";
+}
+function updateRamLabel(){
+  document.getElementById('ramStat').textContent=ramChoice.value || "غير محدد";
+}
+function fillDevices(filter=""){
+  const q=filter.trim().toLowerCase();
+  const matches=devices.map((d,i)=>({d,i})).filter(x=>(x.d[0]+" "+x.d[1]).toLowerCase().includes(q));
+  deviceSelect.innerHTML="";
+  const first=document.createElement('option');
+  first.value=""; first.textContent="اختار موديل من اللائحة";
+  deviceSelect.appendChild(first);
+  matches.forEach(x=>{
+    const opt=document.createElement('option');
+    opt.value=x.i; opt.textContent=x.d[0]+" — "+x.d[1];
+    deviceSelect.appendChild(opt);
+  });
+}
+const sliders=document.getElementById('sliders');
+let values=[...devices[0][2]];
+
+function render(){sliders.innerHTML='';labels.forEach((name,i)=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<label for="s${i}">${name}<b class="num" id="v${i}">${values[i]}</b></label><input id="s${i}" type="range" min="0" max="200" value="${values[i]}">`;sliders.appendChild(c);c.querySelector('input').addEventListener('input',e=>{values[i]=+e.target.value;document.getElementById('v'+i).textContent=values[i]})})}
+render();
+fillDevices();
+deviceSearch.addEventListener('input',()=>{
+  const q=deviceSearch.value.trim().toLowerCase();
+  const match=devices.findIndex(d=>(d[0]+" "+d[1]).toLowerCase().includes(q) || d[1].toLowerCase().includes(q));
+  if(match>=0 && q.length>1){
+    selectedDevice=match;
+    deviceSelect.value=String(match);
+  }
+  updateDeviceLabel();
+});
+deviceSelect.addEventListener('change',()=>{
+  if(deviceSelect.value==="") return;
+  selectedDevice=Number(deviceSelect.value);
+  deviceSearch.value=devices[selectedDevice][1];
+  updateDeviceLabel();
+});
+ramChoice.addEventListener('change',updateRamLabel);
+refreshChoice.addEventListener('change',updateRefreshLabel);
+document.getElementById('recommendDevice').onclick=()=>{
+  const typed=deviceSearch.value.trim();
+  const q=typed.toLowerCase();
+  const match=devices.findIndex(d=>(d[0]+" "+d[1]).toLowerCase().includes(q) || d[1].toLowerCase().includes(q));
+  if(match>=0 && q.length>1) selectedDevice=match;
+  values=[...devices[selectedDevice][2]];
+  // Slight, conservative adjustment for selected refresh rate; RAM is recorded but does not determine touch sensitivity.
+  const hz=Number(refreshChoice.value || 60);
+  const tweak=hz>=120 ? [2,2,1,1,0,1] : hz>=90 ? [1,1,0,0,0,0] : [0,0,0,0,0,0];
+  values=values.map((v,i)=>Math.max(0,Math.min(200,v+tweak[i])));
+  document.getElementById('style').value='balanced';
+  render();
+  updateDeviceLabel(); updateRamLabel(); updateRefreshLabel();
+  toast('وجدت ليك إعدادات بداية للهاتف');
+};
+updateDeviceLabel(); updateRamLabel(); updateRefreshLabel();
+document.getElementById('apply').onclick=()=>{
+  const base=devices[selectedDevice][2];
+  const style=document.getElementById('style').value;
+  const offsets={over:[-13,-12,-6,-6,-2,-6],balanced:[0,0,0,0,0,0],chest:[9,10,10,6,4,4]}[style];
+  values=base.map((v,i)=>Math.max(0,Math.min(200,v+offsets[i])));
+  render();toast('تطبقات الإعدادات المقترحة');
+};
+document.getElementById('reset').onclick=()=>{
+  values=[...devices[selectedDevice][2]];
+  document.getElementById('style').value='balanced';
+  render();document.getElementById('fire').value=48;
+  document.getElementById('fireVal').textContent='48%';
+  toast('ترجعات إعدادات الهاتف');
+};
+document.getElementById('fire').addEventListener('input',e=>document.getElementById('fireVal').textContent=e.target.value+'%');
+document.getElementById('copy').onclick=()=>{const text='BRAHIM SENSI PRO\\nنوع الجهاز: '+(deviceSearch.value.trim() || devices[selectedDevice][1])+'\\nRAM: '+(ramChoice.value || 'غير محدد')+'\\nمعدل الشاشة: '+(refreshChoice.value ? refreshChoice.value+' Hz' : 'غير محدد')+'\\nعدد الأصابع: '+fingerChoice.value+'\\n'+labels.map((n,i)=>n+': '+values[i]).join('\\n')+'\\nحجم زر الطلق: '+document.getElementById('fire').value+'%';if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('تنسخات الإعدادات')).catch(()=>fallback(text))}else fallback(text)};
+function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('تنسخات الإعدادات')}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+</script>
+</body>
+</html>
